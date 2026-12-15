@@ -1,0 +1,5 @@
+npm install
+npx expo install --fix          # aligns package versions with your Expo SDK
+npx expo prebuild --platform android
+npx expo run:android            # builds the dev client with the native alarm module on a USB-connected phone
+npm run check && npm run test:engine
