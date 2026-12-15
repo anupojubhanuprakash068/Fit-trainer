@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "AI Fit Trainer",
+    "slug": "ai-fit-trainer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "aifit",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0F14",
+    "android": {
+      "package": "com.aifit.trainer",
+      "permissions": [
+        "POST_NOTIFICATIONS",
+        "VIBRATE",
+        "WAKE_LOCK",
+        "RECEIVE_BOOT_COMPLETED",
+        "USE_FULL_SCREEN_INTENT"
+      ]
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-notifications",
+      "./plugins/withAlarmActivity"
+    ],
+    "extra": {
+      "defaultProxyUrl": ""
+    }
+  }
+}
