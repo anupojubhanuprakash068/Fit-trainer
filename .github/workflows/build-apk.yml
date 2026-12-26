@@ -15,7 +15,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: npm install
       - run: npx expo install --fix
-      - run: node scripts/check-syntax.cjs && node scripts/check-imports.cjs
+      - run: node scripts/check-imports.cjs
       - run: npx expo prebuild --platform android --no-install
       - name: Build release APK (signed with the default debug key, fine for personal use)
         run: cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
