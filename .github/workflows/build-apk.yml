@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +25,7 @@ jobs:
         with:
           name: ai-fit-trainer-apk
           path: android/app/build/outputs/apk/release/app-release.apk
+      - name: Publish APK as a direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-$GITHUB_RUN_NUMBER" android/app/build/outputs/apk/release/app-release.apk --target "$GITHUB_SHA" --title "AI Fit Trainer (build $GITHUB_RUN_NUMBER)" --notes "Android APK" --latest
